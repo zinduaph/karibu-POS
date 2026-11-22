@@ -1,0 +1,11 @@
+
+User-agent: *
+Allow: /
+
+# Disallow admin/backend routes
+Disallow: /api/
+Disallow: /admin/
+Disallow: /backend/
+
+# Sitemap location
+Sitemap: https://qicksale.co.ke/sitemap.xml

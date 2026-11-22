@@ -15,6 +15,7 @@ import OnboardingPage from './pages/onboarding'
 import HowItWorks from './pages/howItWorks'
 import { Toaster } from 'react-hot-toast'
 import Pricing from './pages/pricing'
+import HowHotelsLooseMoney from './blog/How-hotels-loose-money'
 
 // Role protection is now handled by the backend (auth middleware).
 // These helper functions check localStorage for UX guidance only.
@@ -47,6 +48,7 @@ function App() {
         <Route path='/how-it-works' element={<HowItWorks />} />
         <Route path='pricing' element={<Pricing/>} />
         <Route path='/login' element={<CashierLoginPage />} />
+        <Route path='How-hotels-loose-money' element={<HowHotelsLooseMoney/>}/>
         <Route path='/admin/login' element={<AdminLoginPage />} />
         <Route path='/admin/register' element={<AdminRegistrationPage />} />
         <Route path='/cashier/register' element={<CashierRegistrationPage />} />
