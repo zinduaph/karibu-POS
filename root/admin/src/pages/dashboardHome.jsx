@@ -88,17 +88,17 @@ function DashboardHome() {
         </section>
       )}
 
-      <section aria-label="Business summary" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <section aria-label="Business summary" className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
         {summaryCards.map((card) => (
           <article
-            className="rounded-2xl border border-[#547A95]/15 bg-white p-5 shadow-sm"
+            className="rounded-2xl border border-[#547A95]/15 bg-white p-4 shadow-sm sm:p-5"
             key={card.label}
           >
-            <p className="text-sm font-medium text-slate-500">{card.label}</p>
-            <p className="mt-4 text-3xl font-bold text-[#2C3947]">
+            <p className="text-xs font-medium text-slate-500 sm:text-sm">{card.label}</p>
+            <p className="mt-2 text-2xl font-bold text-[#2C3947] sm:mt-4 sm:text-3xl">
               {error ? '—' : loading ? '…' : card.value}
             </p>
-            <p className={`mt-2 text-xs ${error ? 'text-red-600' : 'text-slate-400'}`}>
+            <p className={`mt-1 text-xs sm:mt-2 ${error ? 'text-red-600' : 'text-slate-400'}`}>
               {error || card.note}
             </p>
           </article>

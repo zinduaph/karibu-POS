@@ -112,7 +112,7 @@
       </header>
 
       <section className="">
-       <div className='bg-white p-6 rounded-md  flex  md:justify-between'>
+       <div className='bg-white p-6 rounded-md  flex flex-col md:flex-row  md:justify-between'>
          <div className="">
             <h2 className="text-2xl font-semibold">Hotel details</h2>
             <form className="mt-6 flex flex-col" onSubmit={handleSubmit}>
