@@ -26,6 +26,7 @@ if (missingEnvironment.length > 0) {
 }
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 8000;
 const allowedOrigins = new Set(
   (process.env.ADMIN_ORIGINS || process.env.ADMIN_ORIGIN || 'http://localhost:5173,http://localhost:5174,http://localhost:5175')

@@ -3,6 +3,7 @@
  import { useAuth } from '../context/useAuth'
  import { resetAdminPassword } from '../services/authApi'
  import { getHotelDetails, saveHotelDetails } from '../services/hotelApi'
+import toast from 'react-hot-toast'
 
  function Settings() {
    const { accessToken, user } = useAuth()
@@ -64,21 +65,15 @@
          customerCareNumber: details.customerCareNumber,
          hotelEmail: details.hotelEmail || '',
        })
-       setSuccess('Hotel details saved.')
+       toast.success('Hotel details saved.')
      } catch (requestError) {
-       setError(requestError.message)
+       toast.error(requestError.message)
      } finally {
        setSaving(false)
      }
    }
 
-   function closePasswordModal() {
-     setPasswordModul(false)
-     setNewPassword('')
-     setConfirmPassword('')
-     setPasswordError('')
-     setPasswordSuccess('')
-   }
+   
 
    async function handlePasswordSubmit(event) {
      event.preventDefault()

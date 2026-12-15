@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../context/useAuth'
 import { addIngredient, deleteIngredient, getIngredients, updateIngredient } from '../services/inventoryApi'
+import toast from 'react-hot-toast'
 
 const ingredientUnits = [
   { value: 'g', label: 'Grams (g)' },
@@ -91,11 +92,11 @@ function Ingredients() {
         baseUnitQuantity: '0',
         lowStockThreshold: '0',
       }])
-      setSuccessMessage(
+      toast.success(
         result.message || `${result.ingredients.length} ingredient(s) added successfully.`,
       )
     } catch (error) {
-      setSubmitError(error.message)
+      toast.error(error.message)
     } finally {
       setSubmitting(false)
     }
@@ -112,7 +113,7 @@ function Ingredients() {
         item._id === result.ingredient._id ? result.ingredient : item,
       ))
     } catch (error) {
-      setDeleteError(error.message)
+      toast.error(error.message)
     } finally {
       setDeletingIngredientId('')
     }
@@ -120,14 +121,14 @@ function Ingredients() {
 
   function startEditingIngredient(ingredient) {
     setEditingIngredient(ingredient)
-    setUpdateSuccessMessage('')
+    toast.success('')
     setEditValues({
       name: ingredient.name,
       baseUnit: ingredient.baseUnit,
       baseUnitQuantity: String(ingredient.baseUnitQuantity),
       lowStockThreshold: String(ingredient.lowStockThreshold),
     })
-    setEditError('')
+    toast.error('')
   }
 
   async function handleUpdateIngredient(event) {
@@ -148,9 +149,9 @@ function Ingredients() {
           : item,
       ).sort((left, right) => left.name.localeCompare(right.name)))
       setEditingIngredient(null)
-      setUpdateSuccessMessage(result.message || 'Ingredient updated successfully.')
+      toast.success(result.message || 'Ingredient updated successfully.')
     } catch (error) {
-      setEditError(error.message)
+      toast.error(error.message)
     } finally {
       setUpdatingIngredient(false)
     }

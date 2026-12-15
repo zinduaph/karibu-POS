@@ -61,7 +61,7 @@ function Staff() {
       setForm({ name: '', username: '', pin: '' })
       setCashierListVersion((version) => version + 1)
     } catch (requestError) {
-      setError(requestError.message)
+      toast.error(requestError.message)
     } finally {
       setSubmitting(false)
     }
@@ -76,7 +76,7 @@ function Staff() {
       await deleteCashier(accessToken, cashier._id)
       setCashiers((current) => current.filter((item) => item._id !== cashier._id))
     } catch (requestError) {
-      setCashierDeleteError(requestError.message)
+      toast.error(requestError.message)
     } finally {
       setDeletingCashierId('')
     }

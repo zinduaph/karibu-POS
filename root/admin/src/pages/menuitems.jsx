@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../context/useAuth'
 import { addMenuItem, deleteMenuItem, getMenuItems } from '../services/menuApi'
 import { getIngredients } from '../services/inventoryApi'
+import toast from 'react-hot-toast'
 
 function MenuItems() {
   const { accessToken } = useAuth()
@@ -112,7 +113,7 @@ function MenuItems() {
         isAvailable: true,
       })
       setRecipeRows([{ id: nextRecipeRowId.current++, ingredientId: '', quantity: '' }])
-      setSuccessMessage(`${menuItem.name} was added to your menu.`)
+      toast.success(`${menuItem.name} was added to your menu.`)
       setLoadingMenuItems(true)
       setMenuLoadError('')
       setMenuItemsVersion((version) => version + 1)

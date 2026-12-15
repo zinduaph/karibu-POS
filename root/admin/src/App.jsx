@@ -14,6 +14,7 @@ import Reports from './pages/reports'
 import Sales from './pages/sales'
 import Settings from './pages/settings'
 import Staff from './pages/staff'
+import {Toaster} from 'react-hot-toast'
 import './App.css'
 
 function RequireAuth({ children }) {
@@ -28,8 +29,10 @@ function RequireAuth({ children }) {
 
 function App() {
   return (
+    
     <AuthProvider>
       <BrowserRouter>
+      <Toaster/>
         <Routes>
           <Route element={<LoginPage />} path="/login" />
           <Route element={<PasswordRecovery />} path="/forgot-password" />

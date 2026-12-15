@@ -18,6 +18,12 @@ export function accessState(restaurant, now = Date.now()) {
   return 'expired';
 }
 
+export function daysUntilAccessDenied(restaurant, now = Date.now()) {
+  if (accessState(restaurant, now) !== 'grace') return 0;
+  const until = new Date(restaurant.accessUntil).getTime();
+  return Math.ceil((until + GRACE_DAYS * DAY - now) / DAY);
+}
+
 export function isSubscribed(restaurant) {
   if (!restaurant) return false;
   const until = restaurant.accessUntil ? new Date(restaurant.accessUntil).getTime() : 0;

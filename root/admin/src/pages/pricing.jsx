@@ -156,6 +156,8 @@ export default function PricingPage() {
   const plan = PLANS.find((p) => p.code === selectedPlan);
   const amount = priceFor(plan, selectedPeriod);
   const isActive = billing?.status?.active;
+  const isGracePeriod = billing?.status?.accessState === 'grace';
+  const daysUntilAccessDenied = billing?.status?.daysUntilAccessDenied ?? 0;
   const planLabel = billing?.status?.plan ? `${billing.status.plan} (${billing.status.period})` : 'None';
   const accessUntil = billing?.status?.accessUntil ? formatDate(billing.status.accessUntil) : '—';
 
@@ -185,8 +187,8 @@ export default function PricingPage() {
       <section className="current-plan card">
         <h2>Current plan</h2>
         <div className="plan-status">
-          <span className={`badge ${isActive ? 'active' : 'expired'}`}>
-            {isActive ? 'Active' : 'Expired / No plan'}
+          <span className={`badge ${isGracePeriod ? 'grace' : isActive ? 'active' : 'expired'}`}>
+            {isGracePeriod ? 'Grace period' : isActive ? 'Active' : 'Expired / No plan'}
           </span>
         </div>
         <div className="plan-details">
@@ -194,7 +196,12 @@ export default function PricingPage() {
           <div><span className="label">Access until</span><span className="value">{accessUntil}</span></div>
           <div><span className="label">Restaurant</span><span className="value">{user?.name || '—'}</span></div>
         </div>
-        {!isActive && (
+        {isGracePeriod ? (
+          <p className="text-red-500 text-xl muted hint ">
+            Your subscription has expired. You can continue using Qick Sale for {daysUntilAccessDenied} {daysUntilAccessDenied === 1 ? 'day' : 'days'}.
+            Access will be blocked after that unless you renew.
+          </p>
+        ) : !isActive && (
           <p className="muted hint">Your subscription has expired. Choose a plan below to renew access.</p>
         )}
       </section>

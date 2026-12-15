@@ -7,6 +7,7 @@ import BillingPayment from '../models/billingPayment.js';
 import { getPayheroConfig, initiatePayheroStkPush, PayHeroApiError } from '../utils/payhero.js';
 import { priceFor, PLANS } from '../config/plans.js';
 import asyncHandler from '../utils/asyncHandler.js';
+import { accessState, daysUntilAccessDenied } from '../utils/access.js';
 import { handlePayheroCallback, reconcilePayheroPayment } from '../services/payheroBilling.service.js';
 
 export const webhook = asyncHandler(async (req, res) => {
@@ -25,6 +26,8 @@ export const getBilling = asyncHandler(async (req, res) => {
 
   const status = {
     active: Boolean(restaurant.accessUntil && new Date(restaurant.accessUntil).getTime() > Date.now()),
+    accessState: accessState(restaurant),
+    daysUntilAccessDenied: daysUntilAccessDenied(restaurant),
     plan: restaurant.planCode || null,
     period: restaurant.billingPeriod || null,
     accessUntil: restaurant.accessUntil || null,

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { adminLogin } from '../services/authApi'
 import { clientAppUrl } from '../config'
 import qickSaleLogo from '../assets/qick-sale-stacked.svg'
+import toast from 'react-hot-toast'
 
 const AdminLoginPage = () => {
   const navigate = useNavigate()
@@ -23,7 +24,7 @@ const AdminLoginPage = () => {
       await adminLogin(form)
       navigate('/dashboard/home', { replace: true })
     } catch (loginError) {
-      setError(loginError.message || 'Unable to sign in. Check your credentials and try again.')
+      toast.error(loginError.message || 'Unable to sign in. Check your credentials and try again.')
     } finally {
       setIsSubmitting(false)
     }
